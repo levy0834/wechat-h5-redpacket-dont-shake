@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>红包手别抖</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <section id="start-screen" class="screen active" aria-label="开始页">
+      <div class="card start-card">
+        <p class="chip">微信风格 20 秒挑战</p>
+        <h1>红包手别抖</h1>
+        <p class="subtitle">看准时机抢高价值红包，维持连击倍率，别被假包和炸包带走。</p>
+        <p class="best-line">历史最高：<strong id="start-best">0</strong> 分</p>
+        <ul class="rules">
+          <li>普通红包：+1~3 分</li>
+          <li>金红包：+5 分并奖励少量时间</li>
+          <li>假红包：-2 分并清空连击</li>
+          <li>炸包：-4 分并短暂冻结点击</li>
+        </ul>
+        <button id="start-btn" class="btn btn-primary" type="button">开抢</button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen" aria-label="游戏页">
+      <header class="hud">
+        <div class="hud-block">
+          <span>倒计时</span>
+          <strong><span id="time-display">20.0</span>s</strong>
+        </div>
+        <div class="hud-block">
+          <span>分数</span>
+          <strong id="score-display">0</strong>
+        </div>
+        <div class="hud-block">
+          <span>连击</span>
+          <strong id="combo-display">0</strong>
+        </div>
+        <div class="hud-block">
+          <span>倍率</span>
+          <strong id="multiplier-display">x1</strong>
+        </div>
+      </header>
+
+      <div class="combo-meter">
+        <div class="combo-track">
+          <div id="combo-fill" class="combo-fill"></div>
+        </div>
+        <p id="combo-stage" class="combo-stage">连击蓄力中</p>
+      </div>
+
+      <main id="game-field" aria-label="游戏区域">
+        <div id="freeze-mask" class="freeze-mask">手抖了！<small>点击冻结中...</small></div>
+      </main>
+
+      <p class="hint">提示：金红包要优先抢，空点会掉分并断连击。</p>
+    </section>
+
+    <section id="result-screen" class="screen" aria-label="结算页">
+      <div class="card result-card">
+        <h2>结算</h2>
+        <p id="result-title" class="result-title">抢包新人</p>
+
+        <div class="result-grid">
+          <p>本局得分</p>
+          <p id="result-score">0</p>
+          <p>历史最高</p>
+          <p id="result-best">0</p>
+          <p>最高连击</p>
+          <p id="result-max-combo">0</p>
+          <p>命中率</p>
+          <p id="result-accuracy">0%</p>
+        </div>
+
+        <label for="share-text" class="share-label">群聊挑战文案</label>
+        <textarea id="share-text" rows="3" readonly></textarea>
+
+        <div class="result-actions">
+          <button id="copy-btn" class="btn btn-secondary" type="button">复制文案</button>
+          <button id="restart-btn" class="btn btn-primary" type="button">再来一把</button>
+        </div>
+
+        <p id="toast" class="toast" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
